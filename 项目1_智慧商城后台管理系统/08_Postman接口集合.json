@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "智慧商城后台管理系统接口测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "后台登录",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/admin/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mobile\": \"13800000001\", \"password\": \"Aa123456\", \"captcha\": \"8888\"}"
+        }
+      }
+    },
+    {
+      "name": "创建商品",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/admin/products",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"自动化测试商品\", \"price\": 9900, \"stock\": 50}"
+        }
+      }
+    },
+    {
+      "name": "订单查询",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/admin/orders?status=PAID&page=1&page_size=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ]
+}

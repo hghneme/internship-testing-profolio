@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "校园二手交易平台接口测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "验证码登录",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/auth/sms-login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mobile\": \"13900000001\", \"code\": \"888888\"}"
+        }
+      }
+    },
+    {
+      "name": "商品搜索",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/items/search?keyword=显示器&min_price=100&max_price=500"
+      }
+    },
+    {
+      "name": "创建订单",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/orders",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"item_id\": 10001, \"meet_place\": \"图书馆门口\"}"
+        }
+      }
+    }
+  ]
+}
